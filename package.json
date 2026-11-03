@@ -1,0 +1,11 @@
+{
+  "name": "grounded-tree-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "dev": "node src/build.mjs && node tools/serve.mjs",
+    "images": "python tools/process-images.py originals"
+  }
+}

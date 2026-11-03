@@ -1,0 +1,270 @@
+{
+  "canopy-lift": {
+    "w": 3072,
+    "h": 4080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2600
+    ],
+    "color": "#777775"
+  },
+  "climber-tall-trunk": {
+    "w": 1536,
+    "h": 2040,
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ],
+    "color": "#6c7fa1"
+  },
+  "climber-spruce": {
+    "w": 1536,
+    "h": 2040,
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ],
+    "color": "#53524b"
+  },
+  "climber-spruce-rigging": {
+    "w": 1080,
+    "h": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "color": "#6b7568"
+  },
+  "rigging-pine-removal": {
+    "w": 3072,
+    "h": 4080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#6b6e6b"
+  },
+  "aerial-lift-arrival": {
+    "w": 3072,
+    "h": 4080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#73695a"
+  },
+  "stump-grinder": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#8a8477"
+  },
+  "stump-grinder-crew-dog": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#7e7a67"
+  },
+  "tracked-chipper": {
+    "w": 945,
+    "h": 1288,
+    "widths": [
+      480,
+      800,
+      945
+    ],
+    "color": "#715a4b"
+  },
+  "chipper-backyard": {
+    "w": 1080,
+    "h": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "color": "#787662"
+  },
+  "cleared-wooded-lot": {
+    "w": 1500,
+    "h": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1500
+    ],
+    "color": "#6a6a5f"
+  },
+  "honeybee-trunk-section": {
+    "w": 4080,
+    "h": 3072,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#64635f"
+  },
+  "honeybee-oak-cut": {
+    "w": 3072,
+    "h": 4080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#666766"
+  },
+  "honeybee-trunk-truck": {
+    "w": 4080,
+    "h": 3072,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#727071"
+  },
+  "balled-trees": {
+    "w": 400,
+    "h": 600,
+    "widths": [
+      400
+    ],
+    "color": "#8c6f58"
+  },
+  "backyard-removal": {
+    "w": 1478,
+    "h": 1134,
+    "widths": [
+      480,
+      800,
+      1200,
+      1478
+    ],
+    "color": "#5a674f"
+  },
+  "mark-clarissa": {
+    "w": 1538,
+    "h": 2048,
+    "widths": [
+      480,
+      800,
+      1200,
+      1538
+    ],
+    "color": "#767667"
+  },
+  "mark-clarissa-helmets": {
+    "w": 3280,
+    "h": 2464,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#806c5b"
+  },
+  "clarissa-on-site": {
+    "w": 2464,
+    "h": 3280,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#554f4b"
+  },
+  "first-removal": {
+    "w": 1152,
+    "h": 1024,
+    "widths": [
+      480,
+      800,
+      1152
+    ],
+    "color": "#52553e"
+  },
+  "family-on-site": {
+    "w": 4080,
+    "h": 3072,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#6f665e"
+  },
+  "tree-hug": {
+    "w": 3072,
+    "h": 4080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800
+    ],
+    "color": "#666d60"
+  },
+  "dead-tree-before": {
+    "w": 434,
+    "h": 516,
+    "widths": [
+      434
+    ],
+    "color": "#5a614a"
+  },
+  "dead-tree-after": {
+    "w": 434,
+    "h": 516,
+    "widths": [
+      434
+    ],
+    "color": "#5d624e"
+  },
+  "barn-limbs-before": {
+    "w": 449,
+    "h": 606,
+    "widths": [
+      449
+    ],
+    "color": "#6f7985"
+  },
+  "barn-limbs-after": {
+    "w": 450,
+    "h": 606,
+    "widths": [
+      450
+    ],
+    "color": "#8c949b"
+  }
+}
