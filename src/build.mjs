@@ -1,6 +1,6 @@
 // Static site generator for groundedtreeservices.com
 // Usage: node src/build.mjs   ->  writes the deployable site to ./dist
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { site, services, towns, testimonials, work } from "./data.mjs";
@@ -1023,6 +1023,17 @@ writeFileSync(
     .map(([p]) => `  <url><loc>${site.url}${p}</loc><lastmod>${today}</lastmod></url>`)
     .join("\n")}\n</urlset>\n`
 );
+// Design-direction concepts for client review (standalone pages, relative asset paths, noindex).
+const conceptsDir = join(SRC, "concepts");
+if (existsSync(conceptsDir)) {
+  const fill = (html) => html.replaceAll("{{LOGO}}", logo()).replaceAll("{{JOBBER}}", site.jobber);
+  for (const rel of ["index.html", ...readdirSync(conceptsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${d.name}/index.html`)]) {
+    const out = join(DIST, "concepts", rel);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(out, fill(readFileSync(join(conceptsDir, rel), "utf8")));
+  }
+}
+
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
 // Redirects: previous URLs and likely aliases -> new pages (Netlify / Cloudflare Pages format)
