@@ -86,7 +86,7 @@ const business = {
   image: `${site.url}/assets/img/canopy-lift-1200.webp`,
   logo: `${site.url}/assets/brand/logo-full-color.png`,
   description:
-    "Family-owned, fully insured tree care across Stark County, Ohio: tree pruning, tree removal, tree planting and honeybee tree removal.",
+    "Family-owned, fully insured tree care for homes and commercial properties across Stark County, Ohio: tree pruning, tree removal, tree planting and honeybee tree removal.",
   areaServed: [
     { "@type": "AdministrativeArea", name: "Stark County, Ohio" },
     ...towns.map((t) => ({ "@type": "City", name: `${t.name.replace(" Township", "")}, OH` })),
@@ -355,9 +355,9 @@ function home() {
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__media">${img("canopy-lift", { eager: true, pos: "62% 46%" })}</div>
   <div class="container hero__inner">
-    <h1 id="hero-title" class="hero__title"><span class="eyebrow eyebrow--light hero__eyebrow">Tree Service in Stark County, Ohio</span> <span class="line">Exceptional Tree Care.</span> <em class="line">Rooted in Expertise.</em></h1>
+    <h1 id="hero-title" class="hero__title"><span class="eyebrow eyebrow--light hero__eyebrow">Tree Service in Massillon, Canton &amp; Stark County</span> <span class="line">Exceptional Tree Care.</span> <em class="line">Rooted in Expertise.</em></h1>
     <p class="hero__motto">Tree care with intention. Guidance you can trust.</p>
-    <p class="hero__lede">Pruning and removal for homeowners who value their trees and their property. Planned carefully, climbed skillfully and finished cleanly by a family-owned, fully insured team.</p>
+    <p class="hero__lede">Pruning and removal for homes and commercial properties that value their trees. Planned carefully, climbed skillfully and finished cleanly by a family-owned, fully insured team.</p>
     <div class="actions hero__actions">
       ${estimateBtn()}
       <a class="btn btn--ghost-light" href="${site.phoneHref}">${phoneIcon}${site.phone}</a>
@@ -531,9 +531,9 @@ ${ctaBand()}
 <script>/* Legacy single-page anchors from the previous site */(function(){var m={"#about":"/about/","#contact":"/contact/","#service-area":"/service-area/","#service-details":"/services/"};var h=(location.hash||"").toLowerCase();if(m[h])location.replace(m[h]);})();</script>`;
   return layout({
     path: "/",
-    title: "Tree Pruning & Removal in Stark County, OH | Grounded Tree Service",
+    title: "Tree Service in Massillon & Canton, OH | Grounded Tree Service",
     description:
-      "Family-owned, fully insured tree care across Stark County, Ohio. Tree pruning and trimming, removal, planting and honeybee tree removal, done with precision. Free estimates.",
+      "Family-owned, fully insured tree service in Massillon, Canton & Stark County, OH. Tree trimming and removal for homes and commercial properties. Free estimates.",
     overlay: true,
     body,
     bodyClass: "page-home",
@@ -572,7 +572,7 @@ ${ctaBand({ title: "Not sure which service you need?" })}`;
     path: "/services/",
     title: "Tree Services in Stark County, Ohio",
     description:
-      "Tree pruning and trimming, tree removal, professional tree planting and honeybee tree removal across Stark County, Ohio.",
+      "Tree pruning and trimming, tree removal, professional tree planting and honeybee tree removal for homes and commercial properties across Stark County, Ohio.",
     body,
     schema: [crumbSchema(crumbs)],
   });
