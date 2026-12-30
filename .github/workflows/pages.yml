@@ -1,5 +1,5 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
-# The Pages copy is a preview: it is served from /<repo-name>/ and marked noindex.
+# Served at the custom domain www.groundedtreeservices.com (set in repo Settings → Pages).
 name: Deploy to GitHub Pages
 
 on:
@@ -26,8 +26,6 @@ jobs:
           node-version: 22
       - name: Build
         run: node src/build.mjs
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

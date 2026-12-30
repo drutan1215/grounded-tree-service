@@ -1,6 +1,6 @@
 // Static site generator for groundedtreeservices.com
 // Usage: node src/build.mjs   ->  writes the deployable site to ./dist
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { site, services, towns, testimonials, work } from "./data.mjs";
@@ -1023,17 +1023,6 @@ writeFileSync(
     .map(([p]) => `  <url><loc>${site.url}${p}</loc><lastmod>${today}</lastmod></url>`)
     .join("\n")}\n</urlset>\n`
 );
-// Design-direction concepts for client review (standalone pages, relative asset paths, noindex).
-const conceptsDir = join(SRC, "concepts");
-if (existsSync(conceptsDir)) {
-  const fill = (html) => html.replaceAll("{{LOGO}}", logo()).replaceAll("{{JOBBER}}", site.jobber);
-  for (const rel of ["index.html", ...readdirSync(conceptsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${d.name}/index.html`)]) {
-    const out = join(DIST, "concepts", rel);
-    mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(out, fill(readFileSync(join(conceptsDir, rel), "utf8")));
-  }
-}
-
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
 // Redirects: previous URLs and likely aliases -> new pages (Netlify / Cloudflare Pages format)
@@ -1057,5 +1046,12 @@ writeFileSync(
   join(DIST, "_headers"),
   `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/css/*\n  Cache-Control: public, max-age=3600\n/assets/js/*\n  Cache-Control: public, max-age=3600\n`
 );
+// GitHub Pages ignores the files above, so each old URL also gets a small page that forwards to its new home.
+for (const [from, to] of redirects.filter(([a, b]) => `${a}/` !== b)) {
+  const target = `${site.url}${to}`;
+  write(from, `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Redirecting…</title>\n<link rel="canonical" href="${target}">\n<meta name="robots" content="noindex">\n<meta http-equiv="refresh" content="0; url=${to}">\n<script>location.replace(${JSON.stringify(to)} + location.search + location.hash)</script>\n</head>\n<body><p>This page has moved to <a href="${to}">${target}</a>.</p></body>\n</html>\n`);
+}
+// Custom domain for GitHub Pages
+writeFileSync(join(DIST, "CNAME"), `${new URL(site.url).hostname}\n`);
 
 console.log(`Built ${pages.length + 1} pages into ${DIST}`);

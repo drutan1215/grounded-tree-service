@@ -12,7 +12,7 @@ npm run images    # regenerate responsive WebP images from originals/ (needs Pyt
 ```
 
 ## GitHub Pages preview
-Every push to `main` runs `.github/workflows/pages.yml`, which builds the site with `BASE_PATH=/<repo-name>` and publishes it to GitHub Pages. That build prefixes every internal link with the repo folder and adds `noindex`, so the preview never competes with groundedtreeservices.com in search. `dist/` is not committed; it is always regenerated.
+Every push to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes it to GitHub Pages at the custom domain www.groundedtreeservices.com (the build writes `dist/CNAME`; the apex domain redirects to `www`). Old Webflow URLs get small forwarding pages, since GitHub Pages ignores `_redirects`. `dist/` is not committed; it is always regenerated.
 
 ## Where things live
 
