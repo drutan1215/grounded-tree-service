@@ -17,7 +17,28 @@ const esc = (s = "") =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const svcUrl = (s) => `/services/${s.slug}/`;
 
-function img(name, { alt = "", sizes = "100vw", cls = "", eager = false, pos = "" } = {}) {
+// Default alt text per photo, used wherever a call doesn't pass its own.
+// Describe only what the photo shows; don't add towns or claims it can't support.
+const alts = {
+  "canopy-lift": "Grounded Tree arborist pruning the canopy of a large mature tree from an aerial lift",
+  "climber-tall-trunk": "Mark climbing a tall, dead tree trunk against a blue sky during a tree removal",
+  "climber-spruce": "Grounded Tree climber roped in high in a mature spruce",
+  "climber-spruce-rigging": "Arborist roped in to a tall spruce, sectioning it down above a residential back yard",
+  "rigging-pine-removal": "Rigging a pine tree down in controlled sections beside a home",
+  "aerial-lift-arrival": "Tracked aerial lift being driven onto a tree pruning job",
+  "honeybee-trunk-section": "Hollow trunk section containing a honeybee colony, preserved for relocation",
+  "honeybee-oak-cut": "Arborist in a white bee suit with a chainsaw at the base of an oak that holds a honeybee colony",
+  "honeybee-trunk-truck": "Hollow oak trunk section holding a honeybee colony, loaded onto a truck by a grapple for relocation",
+  "balled-trees": "Balled-and-burlapped young trees ready for planting",
+  "backyard-removal": "Backyard tree removal in progress with a tracked chipper on a wide lawn",
+  "mark-clarissa": "Mark and Clarissa of Grounded Tree Service in uniform",
+  "mark-clarissa-helmets": "Mark and Clarissa of Grounded Tree Service in their safety helmets on a job",
+  "first-removal": "Mark and Clarissa after their first tree removal job as Grounded Tree Service",
+  "family-on-site": "The Grounded Tree family together on a job site",
+  "tree-hug": "A child hugging the trunk of a mature tree",
+};
+
+function img(name, { alt = alts[name] ?? "", sizes = "100vw", cls = "", eager = false, pos = "" } = {}) {
   const m = manifest[name];
   if (!m) throw new Error(`Unknown image: ${name}`);
   const srcset = m.widths.map((w) => `/assets/img/${name}-${w}.webp ${w}w`).join(", ");
@@ -228,7 +249,7 @@ ${footer()}
 function ctaBand({ title = "Let’s talk about your trees.", image = "mark-clarissa-helmets", pos = "50% 35%" } = {}) {
   return `
 <section class="cta-band" aria-labelledby="cta-title">
-  <div class="cta-band__media">${img(image, { alt: "", pos })}</div>
+  <div class="cta-band__media">${img(image, { pos })}</div>
   <div class="container cta-band__inner reveal">
     <p class="eyebrow eyebrow--light">Free estimates · ${site.region}</p>
     <h2 id="cta-title" class="cta-band__title">${title}</h2>
@@ -332,7 +353,7 @@ function home() {
   const t = testimonials[0];
   const body = `
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media">${img("canopy-lift", { alt: "A Grounded Tree arborist pruning the canopy of a large mature tree from an aerial lift", eager: true, pos: "62% 46%" })}</div>
+  <div class="hero__media">${img("canopy-lift", { eager: true, pos: "62% 46%" })}</div>
   <div class="container hero__inner">
     <h1 id="hero-title" class="hero__title"><span class="eyebrow eyebrow--light hero__eyebrow">Tree Service in Stark County, Ohio</span> <span class="line">Exceptional Tree Care.</span> <em class="line">Rooted in Expertise.</em></h1>
     <p class="hero__motto">Tree care with intention. Guidance you can trust.</p>
@@ -361,7 +382,7 @@ function home() {
         <p class="standard__text">Every job starts the same way: look closely, plan the work around your home and landscape, and choose the safest method rather than the quickest. That’s the standard behind every removal, every pruning cut and every cleanup we do.</p>
       </div>
       <figure class="standard__figure reveal">
-        ${img("climber-spruce", { alt: "Grounded Tree climber working high in a mature spruce", sizes: "(min-width: 900px) 34vw, 90vw", pos: "50% 30%" })}
+        ${img("climber-spruce", { sizes: "(min-width: 900px) 34vw, 90vw", pos: "50% 30%" })}
       </figure>
     </div>
     <ol class="pillars">
@@ -392,7 +413,7 @@ function home() {
     </header>
     <div class="svc-index" data-svc-index>
       <div class="svc-index__media" aria-hidden="true">
-        ${primary.map((s, i) => `<div class="svc-index__img${i === 0 ? " is-active" : ""}" data-svc-img="${s.slug}">${img(s.image, { alt: "", sizes: "(min-width: 900px) 45vw, 100vw" })}</div>`).join("")}
+        ${primary.map((s, i) => `<div class="svc-index__img${i === 0 ? " is-active" : ""}" data-svc-img="${s.slug}">${img(s.image, { alt: s.alt, sizes: "(min-width: 900px) 45vw, 100vw" })}</div>`).join("")}
       </div>
       <ol class="svc-index__list">
         ${primary
@@ -421,8 +442,8 @@ function home() {
 <section class="precision" aria-labelledby="precision-title">
   <div class="container precision__grid">
     <div class="precision__media reveal">
-      <figure class="precision__main">${img("climber-tall-trunk", { alt: "Mark climbing a tall, dead trunk against a blue sky", sizes: "(min-width: 900px) 40vw, 90vw", pos: "50% 30%" })}</figure>
-      <figure class="precision__inset">${img("aerial-lift-arrival", { alt: "Bringing the aerial lift onto a job on tracks", sizes: "(min-width: 900px) 22vw, 50vw" })}</figure>
+      <figure class="precision__main">${img("climber-tall-trunk", { sizes: "(min-width: 900px) 40vw, 90vw", pos: "50% 30%" })}</figure>
+      <figure class="precision__inset">${img("aerial-lift-arrival", { sizes: "(min-width: 900px) 22vw, 50vw" })}</figure>
     </div>
     <div class="precision__content">
       <p class="eyebrow reveal">Precision in Every Detail</p>
@@ -457,9 +478,9 @@ function home() {
     </header>
     <div class="work-grid">
       <div class="work-grid__a reveal">${pair("barn-limbs-before", "barn-limbs-after", "Large broken limbs removed from over a barn", "(min-width: 900px) 26vw, 50vw")}</div>
-      <figure class="work-grid__b tile reveal">${img("rigging-pine-removal", { alt: "Rigging a pine down in sections beside a home", sizes: "(min-width: 900px) 24vw, 50vw" })}<figcaption><span>Removal</span>Rigging a pine down in sections</figcaption></figure>
-      <figure class="work-grid__c tile reveal">${img("honeybee-trunk-section", { alt: "A hollow trunk containing a honeybee colony, preserved for relocation", sizes: "(min-width: 900px) 46vw, 100vw" })}<figcaption><span>Honeybee</span>Hive section preserved for relocation</figcaption></figure>
-      <figure class="work-grid__d tile reveal">${img("backyard-removal", { alt: "A backyard removal in progress with a tracked chipper on a wide lawn", sizes: "(min-width: 900px) 46vw, 100vw" })}<figcaption><span>Removal</span>Backyard removal, sectioned and cleared</figcaption></figure>
+      <figure class="work-grid__b tile reveal">${img("rigging-pine-removal", { sizes: "(min-width: 900px) 24vw, 50vw" })}<figcaption><span>Removal</span>Rigging a pine down in sections</figcaption></figure>
+      <figure class="work-grid__c tile reveal">${img("honeybee-trunk-section", { sizes: "(min-width: 900px) 46vw, 100vw" })}<figcaption><span>Honeybee</span>Hive section preserved for relocation</figcaption></figure>
+      <figure class="work-grid__d tile reveal">${img("backyard-removal", { sizes: "(min-width: 900px) 46vw, 100vw" })}<figcaption><span>Removal</span>Backyard removal, sectioned and cleared</figcaption></figure>
     </div>
   </div>
 </section>
@@ -470,7 +491,7 @@ function home() {
       <p class="eyebrow eyebrow--light">Environmental Responsibility</p>
       <h2 id="eco-title" class="section-title section-title--light">We take trees down.<br><em>We also put them back.</em></h2>
       <p class="eco__lede">Grounded Tree was built on the values of preservation and regeneration: caring for the environment is a way of giving back to the earth and to the generations who follow.</p>
-      <figure class="eco__figure">${img("tree-hug", { alt: "A child hugging the trunk of a mature tree", sizes: "(min-width: 900px) 30vw, 90vw" })}</figure>
+      <figure class="eco__figure">${img("tree-hug", { sizes: "(min-width: 900px) 30vw, 90vw" })}</figure>
     </div>
     <ul class="eco__list">
       <li class="reveal"><h3>Pollinators protected</h3><p>When a tree with a honeybee colony has to come down, we partner with Mueller Honey Bee to move the hive safely, so the bees live on.</p></li>
@@ -481,7 +502,7 @@ function home() {
 
 <section class="voice" aria-labelledby="voice-title">
   <div class="container voice__grid">
-    <div class="voice__media reveal">${pair(t.before, t.after, "A large dead tree removed close to the house", "(min-width: 900px) 22vw, 45vw")}</div>
+    <div class="voice__media reveal">${pair(t.before, t.after, "Large dead tree removed close to a home", "(min-width: 900px) 22vw, 45vw")}</div>
     <div class="voice__body reveal">
       <p class="eyebrow" id="voice-title">Client Testimonials</p>
       <blockquote class="voice__quote">
@@ -533,7 +554,7 @@ ${pageHead({
     ${services
       .map(
         (s, i) => `<article class="svc-item reveal${i % 2 ? " is-flipped" : ""}">
-      <a class="svc-item__media" href="${svcUrl(s)}" tabindex="-1" aria-hidden="true">${img(s.image, { alt: "", sizes: "(min-width: 900px) 46vw, 100vw" })}</a>
+      <a class="svc-item__media" href="${svcUrl(s)}" tabindex="-1" aria-hidden="true">${img(s.image, { alt: s.alt, sizes: "(min-width: 900px) 46vw, 100vw" })}</a>
       <div class="svc-item__body">
         <span class="svc-item__num">${String(i + 1).padStart(2, "0")}</span>
         <h2><a href="${svcUrl(s)}">${s.name}</a></h2>
@@ -570,7 +591,7 @@ function servicePage(s) {
         .map((g) =>
           g.endsWith("-before")
             ? `<div class="reveal">${pair(g, g.replace("-before", "-after"), work.find((w) => w.pair?.[0] === g)?.caption || "")}</div>`
-            : `<figure class="tile reveal">${img(g, { alt: work.find((w) => w.img === g)?.caption || s.name, sizes: "(min-width: 900px) 40vw, 100vw" })}${
+            : `<figure class="tile reveal">${img(g, { alt: alts[g] ?? work.find((w) => w.img === g)?.caption ?? s.name, sizes: "(min-width: 900px) 40vw, 100vw" })}${
                 work.find((w) => w.img === g) ? `<figcaption>${work.find((w) => w.img === g).caption}</figcaption>` : ""
               }</figure>`
         )
@@ -652,7 +673,7 @@ ${gallery}
         .map((r) => svc[r])
         .map(
           (r) => `<li class="reveal"><a href="${svcUrl(r)}">
-        <span class="related__img">${img(r.image, { alt: "", sizes: "(min-width: 900px) 30vw, 100vw" })}</span>
+        <span class="related__img">${img(r.image, { alt: r.alt, sizes: "(min-width: 900px) 30vw, 100vw" })}</span>
         <span class="related__name">${r.name}${arrow}</span>
         <span class="related__summary">${r.summary}</span>
       </a></li>`
@@ -685,7 +706,7 @@ function about() {
       <h1 class="page-head__title">Rooted in family,<br><em>grounded in purpose.</em></h1>
       <p class="page-head__lede">Grounded Tree Service is owned and operated by Mark and Clarissa, a husband-and-wife team serving homeowners across Stark County, Ohio.</p>
     </div>
-    <figure class="about-hero__figure">${img("mark-clarissa", { alt: "Mark and Clarissa of Grounded Tree Service in uniform", eager: true, sizes: "(min-width: 900px) 38vw, 100vw", pos: "50% 30%" })}<figcaption>Mark &amp; Clarissa</figcaption></figure>
+    <figure class="about-hero__figure">${img("mark-clarissa", { eager: true, sizes: "(min-width: 900px) 38vw, 100vw", pos: "50% 30%" })}<figcaption>Mark &amp; Clarissa</figcaption></figure>
   </div>
 </section>
 
@@ -702,9 +723,9 @@ function about() {
 
 <section class="mosaic" aria-label="Photos from our work and family">
   <div class="container mosaic__grid">
-    <figure class="mosaic__a reveal">${img("first-removal", { alt: "Mark and Clarissa after their first removal job", sizes: "(min-width: 900px) 40vw, 100vw" })}<figcaption>Our first removal as Grounded Tree, August 2024</figcaption></figure>
-    <figure class="mosaic__b reveal">${img("mark-clarissa-helmets", { alt: "Mark and Clarissa in their safety helmets on a job", sizes: "(min-width: 900px) 30vw, 100vw" })}</figure>
-    <figure class="mosaic__c reveal">${img("family-on-site", { alt: "The family together on a job site", sizes: "(min-width: 900px) 30vw, 100vw" })}</figure>
+    <figure class="mosaic__a reveal">${img("first-removal", { sizes: "(min-width: 900px) 40vw, 100vw" })}<figcaption>Our first removal as Grounded Tree, August 2024</figcaption></figure>
+    <figure class="mosaic__b reveal">${img("mark-clarissa-helmets", { sizes: "(min-width: 900px) 30vw, 100vw" })}</figure>
+    <figure class="mosaic__c reveal">${img("family-on-site", { sizes: "(min-width: 900px) 30vw, 100vw" })}</figure>
   </div>
 </section>
 
@@ -748,7 +769,7 @@ function ourWork() {
     .map((w, i) => {
       if (w.pair) return `<li class="gallery__item gallery__item--pair reveal" data-cat="${w.cat}">${pair(w.pair[0], w.pair[1], w.caption, "(min-width: 900px) 16vw, 45vw")}</li>`;
       return `<li class="gallery__item reveal" data-cat="${w.cat}"><figure>
-        <button class="gallery__open" data-lightbox="${i}" aria-label="Enlarge: ${esc(w.caption)}">${img(w.img, { alt: w.caption, sizes: "(min-width: 1100px) 32vw, (min-width: 640px) 48vw, 100vw" })}</button>
+        <button class="gallery__open" data-lightbox="${i}" aria-label="Enlarge: ${esc(w.caption)}">${img(w.img, { alt: alts[w.img] ?? w.caption, sizes: "(min-width: 1100px) 32vw, (min-width: 640px) 48vw, 100vw" })}</button>
         <figcaption><span>${w.cat}</span>${w.caption}</figcaption></figure></li>`;
     })
     .join("");
