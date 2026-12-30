@@ -71,7 +71,8 @@ const business = {
     ...towns.map((t) => ({ "@type": "City", name: `${t.name.replace(" Township", "")}, OH` })),
   ],
   address: { "@type": "PostalAddress", addressRegion: "OH", addressCountry: "US" },
-  sameAs: [site.facebook],
+  sameAs: [site.facebook, site.googleBusiness],
+  hasMap: site.googleBusiness,
   priceRange: "Free estimates",
 };
 

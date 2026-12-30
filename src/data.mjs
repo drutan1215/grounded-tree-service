@@ -12,6 +12,7 @@ export const site = {
   email: "clarissa@groundedtreeservices.com",
   jobber: "https://clienthub.getjobber.com/hubs/200d2088-0262-4d37-9be5-b40f9bd0074c/public/requests/1366150/new",
   facebook: "https://www.facebook.com/share/1BXbBTMVCk/",
+  googleBusiness: "https://maps.google.com/?cid=8152091108708330886",
   ga4: "G-HZ5PYZN87Q",
   // Optional: set to a form backend URL (e.g. Formspree) to post the contact
   // form directly. When empty, the form opens a pre-filled email instead.
