@@ -1,5 +1,5 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
-# Served at the custom domain www.groundedtreeservices.com (set in repo Settings → Pages).
+# Served at the custom domain groundedtreeservices.com (set in repo Settings → Pages).
 name: Deploy to GitHub Pages
 
 on:

@@ -6,7 +6,7 @@
 export const site = {
   name: "Grounded Tree Service",
   legalName: "Grounded Tree Service LLC",
-  url: "https://www.groundedtreeservices.com",
+  url: "https://groundedtreeservices.com",
   phone: "(330) 704-1610",
   phoneHref: "tel:+13307041610",
   email: "clarissa@groundedtreeservices.com",
